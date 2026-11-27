@@ -24,6 +24,17 @@
   </main>
   <dialog id="grid-dialog" class="grid-dialog" aria-labelledby="grid-title"><div class="dialog-content"><div class="section-heading"><div><p class="eyebrow">DESAFIO 1–283</p><h2 id="grid-title">Seus depósitos</h2></div><button type="button" class="icon-button" data-close="grid-dialog" aria-label="Fechar grade">×</button></div><p id="grid-summary" class="muted"></p><div class="filters"><label for="filter">Mostrar</label><select id="filter"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="paid">Depositados</option></select></div><div id="deposit-grid" class="deposit-grid"></div></div></dialog>
   <dialog id="deposit-dialog" aria-labelledby="deposit-title"><form id="deposit-form" class="dialog-content"><div class="section-heading"><h2 id="deposit-title">Registrar depósito</h2><button type="button" class="icon-button" data-close="deposit-dialog" aria-label="Fechar depósito">×</button></div><p id="deposit-value" class="deposit-value"></p><label for="date">Data do depósito</label><input id="date" type="date" required><label for="note">Observação (opcional)</label><textarea id="note" rows="3" maxlength="300" placeholder="Ex.: dinheiro extra"></textarea><button type="submit" class="primary wide" id="save-deposit">Confirmar depósito</button><button type="button" class="danger wide" id="remove-deposit" hidden>Excluir depósito</button></form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <div class="dialog-content delete-content">
+      <div class="delete-symbol" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></div>
+      <h2 id="delete-title">Excluir depósito?</h2>
+      <p id="delete-description" class="muted">O depósito de <strong id="delete-value"></strong> será removido e o quadradinho ficará disponível novamente.</p>
+      <div class="delete-actions">
+        <button type="button" class="secondary-action" data-close="delete-dialog" autofocus>Cancelar</button>
+        <button type="button" class="delete-confirm" id="confirm-delete">Sim, excluir</button>
+      </div>
+    </div>
+  </dialog>
   <div id="toast" role="status" class="toast" hidden></div>
   <footer>Seu dinheiro, seu ritmo. <span aria-hidden="true">♥</span></footer>
 </body>
