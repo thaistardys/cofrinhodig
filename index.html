@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cofrinho Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">◆</span> Cofrinho<span class="muted"> Digital</span></a><button id="theme" class="icon-button" type="button" aria-label="Alternar tema">☾</button></header>
+  <main class="container">
+    <section class="intro"><p class="eyebrow">MEU DESAFIO DE ECONOMIA</p><h1>Um depósito de cada vez.</h1><p class="muted">Pequenos passos, grandes conquistas.</p></section>
+    <section class="hero" aria-labelledby="saved-label"><p id="saved-label">Total guardado</p><strong id="saved" class="amount">R$ 0,00</strong><div class="progress-info"><span id="percent">0%</span><span id="goal"></span></div><progress id="progress" max="40186" value="0" aria-label="Progresso da meta"></progress><p id="encouragement" class="hero-note"></p></section>
+    <section class="stats" aria-label="Resumo"><article class="panel"><p>Falta guardar</p><strong id="remaining"></strong></article><article class="panel"><p>Depósitos feitos</p><strong id="count"></strong></article></section>
+    <button class="primary wide" id="open-grid" type="button">Ver grade de depósitos <span aria-hidden="true">→</span></button>
+    <section class="history panel"><div class="section-heading"><h2>Últimos depósitos</h2><span class="muted" id="history-count"></span></div><p id="empty" class="muted">Seu primeiro depósito começa aqui.</p><ul id="history"></ul></section>
+    <p id="storage-warning" role="alert" hidden></p>
+  </main>
+  <dialog id="grid-dialog" class="grid-dialog" aria-labelledby="grid-title"><div class="dialog-content"><div class="section-heading"><div><p class="eyebrow">DESAFIO 1–283</p><h2 id="grid-title">Seus depósitos</h2></div><button type="button" class="icon-button" data-close="grid-dialog" aria-label="Fechar grade">×</button></div><p id="grid-summary" class="muted"></p><div class="filters"><label for="filter">Mostrar</label><select id="filter"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="paid">Depositados</option></select></div><div id="deposit-grid" class="deposit-grid"></div></div></dialog>
+  <dialog id="deposit-dialog" aria-labelledby="deposit-title"><form id="deposit-form" class="dialog-content"><div class="section-heading"><h2 id="deposit-title">Registrar depósito</h2><button type="button" class="icon-button" data-close="deposit-dialog" aria-label="Fechar depósito">×</button></div><p id="deposit-value" class="deposit-value"></p><label for="date">Data do depósito</label><input id="date" type="date" required><label for="note">Observação (opcional)</label><textarea id="note" rows="3" maxlength="300" placeholder="Ex.: dinheiro extra"></textarea><button type="submit" class="primary wide" id="save-deposit">Confirmar depósito</button><button type="button" class="danger wide" id="remove-deposit" hidden>Excluir depósito</button></form></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <footer>Seu dinheiro, seu ritmo. <span aria-hidden="true">♥</span></footer>
+</body>
+</html>
