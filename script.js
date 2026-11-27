@@ -120,9 +120,15 @@ $('deposit-form').addEventListener('submit', event => {
 
 $('remove-deposit').addEventListener('click',()=>{
   if (selected===null || !Object.hasOwn(deposits,selected)) return;
-  if (!confirm(`Excluir o depósito de ${money(selected)}?`)) return;
+  $('delete-value').textContent=money(selected);
+  $('delete-dialog').showModal();
+});
+
+$('confirm-delete').addEventListener('click',()=>{
+  if (selected===null || !Object.hasOwn(deposits,selected)) return;
   const next={...deposits}; delete next[selected];
   if (!persist(next)) return;
+  $('delete-dialog').close();
   $('deposit-dialog').close(); refresh(); notify('Depósito excluído.');
 });
 
